@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КРОК-2 Клінічний тренажер v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1117;--bg2:#181b25;--bg3:#1f2333;--bg4:#282d3e;--text:#e2e4ea;--text2:#9ca0b0;--accent:#22d3a7;--danger:#f45b69;--warn:#f0a535;--info:#5b9cf4;--purple:#a78bfa;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'IBM Plex Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+.header{background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid rgba(34,211,167,.15);padding:14px 20px;position:sticky;top:0;z-index:100}
+.header h1{font-family:'Playfair Display',serif;font-size:21px;background:linear-gradient(135deg,var(--accent),var(--info));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header small{color:var(--text2);font-size:11px;display:block;margin-top:2px}
+.tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--bg4);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{flex:1;min-width:0;padding:10px 4px;text-align:center;font-size:10px;font-weight:600;color:var(--text2);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;transition:.2s;white-space:nowrap;font-family:inherit}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);background:rgba(34,211,167,.05)}
+.ti{font-size:16px;display:block;margin-bottom:1px}
+.content{padding:14px;max-width:820px;margin:0 auto}.section{display:none}.section.active{display:block}
+.card{background:var(--bg2);border:1px solid var(--bg4);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;font-family:'IBM Plex Mono',monospace}
+.bg{background:rgba(34,211,167,.15);color:var(--accent)}.br{background:rgba(244,91,105,.15);color:var(--danger)}.bb{background:rgba(91,156,244,.15);color:var(--info)}.bp{background:rgba(167,139,250,.15);color:var(--purple)}.bw{background:rgba(240,165,53,.15);color:var(--warn)}
+.tn{background:var(--bg3);border:1px solid var(--bg4);border-radius:var(--radius);padding:14px;margin:8px 0}
+.tn.root{border-color:var(--accent);border-width:2px;background:rgba(34,211,167,.05)}
+.tn.ans{border-color:var(--accent);background:rgba(34,211,167,.06)}
+.tq{font-weight:600;font-size:14px;margin-bottom:10px;color:var(--warn)}
+.tc{font-size:12px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg4);border-radius:8px;line-height:1.5}
+.to{display:flex;flex-direction:column;gap:6px}
+.tb{background:var(--bg4);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px 14px;color:var(--text);font-size:13px;text-align:left;cursor:pointer;transition:.15s;font-family:inherit}
+.tb:hover,.tb:active{background:rgba(34,211,167,.15);border-color:var(--accent)}
+.tr{font-size:13px;line-height:1.7}.tr strong{color:var(--accent)}.tr .drug{color:var(--warn);font-weight:700;font-family:'IBM Plex Mono',monospace}
+.kn{margin-top:8px;padding:8px 10px;background:rgba(91,156,244,.08);border-left:3px solid var(--info);border-radius:0 8px 8px 0;font-size:12px;color:var(--info)}
+.bk{margin-top:10px;background:none;border:1px solid var(--text2);border-radius:8px;padding:6px 14px;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit}
+.dtw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.dt{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
+.dt th{background:var(--bg4);padding:8px 10px;text-align:left;font-weight:600;color:var(--accent);position:sticky;top:0;border-bottom:2px solid var(--accent);white-space:nowrap}
+.dt td{padding:7px 10px;border-bottom:1px solid var(--bg4);vertical-align:top}
+.dt tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.dt td:first-child{font-weight:600;color:var(--warn);white-space:nowrap;min-width:90px}
+.key{color:var(--accent);font-weight:600}.neg{color:var(--danger)}
+.fo{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--text2);border-radius:4px;transition:opacity .3s}
+.fo.rev{opacity:0;pointer-events:none}
+.dcw{position:relative}
+.tc2{background:var(--bg2);border:1px solid var(--bg4);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+.th{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
+.th .aw{transition:transform .2s;color:var(--text2)}.th.open .aw{transform:rotate(180deg)}
+.tby{max-height:0;overflow:hidden;transition:max-height .3s}.tby.open{max-height:2000px}
+.tcn{padding:0 14px 14px}
+.tvs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tsd{background:var(--bg3);border-radius:8px;padding:10px;font-size:12px}
+.tsd h4{font-size:12px;margin-bottom:6px}
+.tsd.ok h4{color:var(--accent)}.tsd.no h4{color:var(--danger)}.tsd.inf h4{color:var(--info)}
+.tsd ul{list-style:none;padding:0}.tsd li{padding:2px 0;font-size:12px}.tsd li::before{content:'→ ';color:var(--text2)}
+.ttp{margin-top:8px;padding:8px 10px;background:rgba(240,165,53,.08);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:12px;color:var(--warn)}
+.sel{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.sb{padding:5px 11px;border-radius:20px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text2);font-size:11px;cursor:pointer;font-family:inherit;transition:.15s}
+.sb.a{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.qv{background:var(--bg3);border:1px solid var(--bg4);border-radius:var(--radius);padding:14px;margin-bottom:12px;font-size:13px;line-height:1.7}
+.qo{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.qb{background:var(--bg2);border:1px solid var(--bg4);border-radius:8px;padding:10px 14px;cursor:pointer;font-size:13px;transition:.15s;font-family:inherit;color:var(--text);text-align:left}
+.qb:hover{border-color:var(--accent)}.qb.ok{background:rgba(34,211,167,.12);border-color:var(--accent);color:var(--accent)}.qb.no{background:rgba(244,91,105,.1);border-color:var(--danger);color:var(--danger)}.qb.fd{opacity:.4}
+.qe{background:var(--bg3);border-radius:var(--radius);padding:14px;font-size:13px;line-height:1.7;margin-bottom:16px;border-left:3px solid var(--accent)}
+.qn{background:var(--accent);border:none;border-radius:8px;padding:10px 20px;color:var(--bg);font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.qs{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.qss{background:var(--bg3);border-radius:8px;padding:8px 14px;flex:1;min-width:70px;text-align:center}
+.qsn{font-size:20px;font-weight:700;font-family:'Playfair Display',serif}.qsl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+.pc{background:var(--bg2);border:1px solid var(--bg4);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.pt{color:var(--warn);font-weight:700;font-size:14px;margin-bottom:6px}
+.pi{font-size:13px;line-height:1.8}
+.sb2{width:100%;padding:10px 14px;border-radius:var(--radius);border:1px solid var(--bg4);background:var(--bg3);color:var(--text);font-size:14px;font-family:inherit;margin-bottom:14px;outline:none}
+.sb2:focus{border-color:var(--accent)}.sb2::placeholder{color:var(--text2)}
+.ft{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--text2)}.ft input{accent-color:var(--accent)}
+@media(max-width:500px){.tvs{grid-template-columns:1fr}.tab{font-size:9px;padding:8px 2px}.content{padding:10px}}
+</style>
+</head>
+<body>
+<div class="header"><h1>КРОК-2 Клінічний тренажер</h1><small>~3260 питань • 2005–2024 • v2.0</small></div>
+<div class="tabs">
+<button class="tab active" onclick="st('algo')"><span class="ti">🌲</span>Алгоритми</button>
+<button class="tab" onclick="st('diff')"><span class="ti">⚖️</span>ДифДіагн</button>
+<button class="tab" onclick="st('traps')"><span class="ti">⚠️</span>Ловушки</button>
+<button class="tab" onclick="st('quiz')"><span class="ti">🎯</span>Quiz</button>
+<button class="tab" onclick="st('pat')"><span class="ti">🔑</span>Паттерни</button>
+<button class="tab" onclick="st('top')"><span class="ti">📊</span>Топ</button>
+</div>
+<div class="content">
+<div id="algo" class="section active"><div class="sel" id="as"></div><div id="ac"></div></div>
+<div id="diff" class="section"><div class="ft"><label><input type="checkbox" id="fm" onchange="rd()"> Flashcard-режим</label></div><div class="sel" id="ds"></div><div id="dc"></div></div>
+<div id="traps" class="section"><input type="text" class="sb2" placeholder="Пошук ловушки..." oninput="ft2(this.value)"><div class="sel" id="tc"></div><div id="tl"></div></div>
+<div id="quiz" class="section"><div class="qs"><div class="qss"><div class="qsn" id="qn" style="color:var(--info)">1</div><div class="qsl">Питання</div></div><div class="qss"><div class="qsn" id="qr" style="color:var(--accent)">0</div><div class="qsl">Вірно</div></div><div class="qss"><div class="qsn" id="qw" style="color:var(--danger)">0</div><div class="qsl">Помилки</div></div></div><div id="qc"></div></div>
+<div id="pat" class="section"><div id="pc"></div></div>
+<div id="top" class="section"><div class="qs"><div class="qss"><div class="qsn" style="color:var(--accent)">3260</div><div class="qsl">Питань</div></div><div class="qss"><div class="qsn" style="color:var(--info)">20</div><div class="qsl">Років</div></div><div class="qss"><div class="qsn" style="color:var(--warn)">43</div><div class="qsl">Дублі '24</div></div></div><div id="sc"></div></div>
+</div>
+<script>
+function st(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelector(`.tab[onclick="st('${id}')"]`).classList.add('active')}
+
+const A=[
+{t:'🚨 Шок — який?',s:[
+{q:'Пацієнт у шоці. Визначити ТИП:',c:'Тактика залежить від типу шоку.',o:[{t:'Після ін\'єкції + бронхоспазм + набряк',n:1},{t:'ІМ + олігурія + холодні кінцівки + галоп',n:2},{t:'Лихоманка 40°С + рана/гнійне вогнище',n:3},{t:'Масивна кровотеча + блідість',n:4}]},
+{q:'Анафілактичний шок — що ПЕРШИМ?',o:[{t:'Адреналін 0.1% 0.5мл в/м',n:5},{t:'Дексаметазон в/в',n:6}]},
+{r:'<strong>КАРДІОГЕННИЙ ШОК</strong><br>→ Допамін / добутамін<br>Ключ: АТ<90 + олігурія + холодні кінцівки<div class="kn">📌 Ч1-46, 4x з 2005</div>'},
+{r:'<strong>СЕПТИЧНИЙ ШОК</strong><br>→ Інфузія + антибіотики + вазопресори<div class="kn">📌 Сепсис — 11x, рекордсмен!</div>'},
+{r:'<strong>ГЕМОРАГІЧНИЙ ШОК</strong><br>→ Зупинка кровотечі + інфузія + гемотрансфузія'},
+{r:'<strong>✅ АДРЕНАЛІН першим!</strong><br><span class="drug">Адреналін 0.1% 0.5мл в/м</span> (стегно)<br>Потім: дексаметазон, інфузія<div class="kn">⚡ Ч1-23: дексаметазон — ДРУГА лінія!</div>'},
+{r:'<strong>❌ ПОМИЛКА!</strong> Дексаметазон — друга лінія. Першим — АДРЕНАЛІН!<br><button class="bk" onclick="rs(0,1)">← Ще раз</button>'}
+]},
+{t:'💉 Коми при ЦД',s:[
+{q:'ЦД, без свідомості. Шкіра?',c:'Волога vs суха шкіра вирішує тактику.',o:[{t:'ВОЛОГА + судоми + тонус↑ + ацетон(–)',n:1},{t:'СУХА + Кусмауля + запах ацетону',n:2}]},
+{q:'Гіпоглікемія. Що далі?',o:[{t:'40% глюкоза 40-60мл в/в',n:3},{t:'Інсулін',n:4}]},
+{q:'ДКА. Що ПЕРШОЧЕРГОВО?',o:[{t:'NaCl 0.9% (регідратація)',n:5},{t:'Інсулін болюсно',n:6}]},
+{r:'<strong>✅ 40% ГЛЮКОЗА</strong><br><span class="drug">40% глюкоза в/в струминно</span><br>Волога шкіра + судоми + ацетон(–)<div class="kn">📌 Ч1-15, Ч2-145</div>'},
+{r:'<strong>❌ Інсулін при гіпоглікемії = СМЕРТЬ!</strong><br><button class="bk" onclick="rs(1,1)">← Ще раз</button>'},
+{r:'<strong>✅ РЕГІДРАТАЦІЯ першочергово</strong><br><span class="drug">NaCl 0.9% 1-1.5л/год</span><br>Інсулін — ПІСЛЯ початку інфузії<div class="kn">📌 3x: "Невідкладна гідратація хворої"</div>'},
+{r:'<strong>❌ Болюсний інсулін без регідратації → набряк мозку!</strong><br><button class="bk" onclick="rs(1,2)">← Ще раз</button>'}
+]},
+{t:'❤️ Ускладнення ІМ',s:[
+{q:'Q+ ІМ, 2-а доба, погіршення:',o:[{t:'АТ 80/40 + олігурія + холод + галоп',n:1},{t:'АТ 120/100 + ціаноз + вологі хрипи',n:2},{t:'ЧСС>200 + QRS широкі + АТ 60/20',n:3}]},
+{r:'<strong>КАРДІОГЕННИЙ ШОК</strong><div class="kn">Відмінність від набряку легень: АТ НИЗЬКИЙ vs ЗБЕРЕЖЕНИЙ</div>'},
+{r:'<strong>НАБРЯК ЛЕГЕНЬ</strong><br>Фуросемід + нітрогліцерин + морфін<div class="kn">📌 Ч1-121 = Ч2-21 (ідентичне!). АТ ЗБЕРЕЖЕНИЙ!</div>'},
+{q:'ШТ, АТ 60/20. Що першим?',o:[{t:'Кардіоверсія',n:4},{t:'Аміодарон',n:5}]},
+{r:'<strong>✅ КАРДІОВЕРСІЯ</strong> при нестабільній гемодинаміці!<div class="kn">📌 Ч1-95: НЕ аміодарон, НЕ лідокаїн при АТ 60/20!</div>'},
+{r:'<strong>❌ Аміодарон — тільки при стабільній ШТ!</strong><br><button class="bk" onclick="rs(2,3)">← Ще раз</button>'}
+]},
+{t:'☠️ Отруєння',s:[
+{q:'Визначити агент за клінікою:',c:'Клінічний синдром = антидот.',o:[{t:'Міоз + гіпергідроз + бронхоспазм + фібриляції',n:1},{t:'Рожева шкіра + карбоксиHb 55%',n:2},{t:'Двоїння в очах + зіниці розширені (метанол)',n:3},{t:'Диплопія + мідріаз + дисфагія + ЗАКРЕП (консерви)',n:4}]},
+{r:'<strong>ФОС → <span class="drug">АТРОПІН</span></strong><br>Тріада: міоз + салівація + бронхоспазм<div class="kn">📌 Ч1-97</div>'},
+{r:'<strong>CO → 100% O₂ / ГБО</strong><div class="kn">⚡ Ч1-58=Ч2-35: алкоголь 1.44‰ — відволікач!</div>'},
+{r:'<strong>Метанол → <span class="drug">ЕТАНОЛ</span></strong> (конкуренція за АДГ)<div class="kn">📌 Ч1-107, 3x 2015-2017</div>'},
+{r:'<strong>Ботулізм → протиботулінічна сироватка</strong><br>Бульбарний с-м + ЗАКРЕП (не пронос!)<div class="kn">⚡ Мухомор = ПРОТИЛЕЖНЕ: міоз + пронос → атропін. 5x</div>'}
+]},
+{t:'🤰 Акушерство',s:[
+{q:'Вагітна, невідкладний стан:',o:[{t:'АТ 160/130 + набряки + судоми',n:1},{t:'Гіпертонус + БІЛЬ + кров + дистрес',n:2},{t:'Вастена(+) + голівка не вставляється',n:3},{t:'Після пологів: матка м\'яка, НЕ реагує на утеротоніки',n:4}]},
+{q:'Еклампсія. Що першочергово?',o:[{t:'MgSO₄ в/в',n:5},{t:'Діазепам',n:6}]},
+{r:'<strong>ПОНРП</strong> → Терміновий кесарів розтин<br>Ключ: БІЛЬ + гіпертонус. Передлежання = БЕЗ болю!<div class="kn">📌 Ч1-42=Ч2-14</div>'},
+{r:'<strong>Клінічно вузький таз</strong> → Кесарів розтин<div class="kn">📌 Ч1-98=Ч2-47. Вастена — головна ознака!</div>'},
+{r:'<strong>АТОНІЯ</strong> → Хірургія (НЕ реагує на утеротоніки!)<br>Гіпотонія = реагує → масаж + окситоцин<div class="kn">📌 Ч1-116=Ч2-86</div>'},
+{r:'<strong>✅ MgSO₄ — стандарт ВООЗ</strong><div class="kn">📌 Ч1-54=Ч2-5</div>'},
+{r:'Діазепам допустимий, але MgSO₄ = стандарт КРОК<br><button class="bk" onclick="rs(4,1)">← Ще</button>'}
+]},
+{t:'🧠 Головний біль',s:[
+{q:'Раптовий головний біль. Що?',c:'САК vs менінгіт vs інсульт vs ТІА',o:[{t:'"Найсильніший" + анізокорія + БЕЗ t°',n:1},{t:'t° 39°С + менінгеальні + нейтрофіли в лікворі',n:2},{t:'Поступово + геміпарез + шум на сонній',n:3},{t:'Геміпарез → повний регрес <24 год',n:4}]},
+{r:'<strong>САК</strong> → КТ → люмб. пункція → німодипін<div class="kn">📌 10x за 2005-2024! Ключ: "удар блискавки" + ригідність</div>'},
+{r:'<strong>Гнійний менінгіт</strong> → <span class="drug">цефтріаксон</span> негайно<br>Ключ: t° + менінгеальні + нейтрофіли + БЕЗ вогнища<div class="kn">📌 Ч1-132=Ч2-95. Лімфоцитарний = ВІРУСНИЙ (ентеровірус, 3x)</div>'},
+{r:'<strong>Ішемічний інсульт</strong> → КТ → тромболізис до 4.5 год<br>Ключ: ПОСТУПОВЕ наростання<div class="kn">📌 Ч1-41=Ч2-70</div>'},
+{r:'<strong>ТІА</strong> → антиагреганти + статини<br>Ключ: ПОВНИЙ регрес <24 год<div class="kn">📌 Ч1-130=Ч2-87, 6x</div>'}
+]}
+];
+let ca=0;
+function ra(){document.getElementById('as').innerHTML=A.map((a,i)=>`<button class="sb ${i?'':'a'}" onclick="ca=${i};document.querySelectorAll('#as .sb').forEach((b,j)=>b.classList.toggle('a',j===${i}));rs(${i},0)">${a.t}</button>`).join('');rs(0,0)}
+function rs(ai,si){const s=A[ai].s[si],c=document.getElementById('ac');if(s.r){c.innerHTML=`<div class="tn ans"><div class="tr">${s.r}</div>${!s.r.includes('bk')?`<button class="bk" onclick="rs(${ai},0)">← На початок</button>`:''}</div>`}else{c.innerHTML=`<div class="tn root">${s.c?`<div class="tc">${s.c}</div>`:''}<div class="tq">❓ ${s.q}</div><div class="to">${s.o.map(o=>`<button class="tb" onclick="rs(${ai},${o.n})">${o.t}</button>`).join('')}</div></div>`}}
+
+const D=[
+{t:'🔴 Висип дитини',h:['Ознака','Скарлатина','Кір','Менінгококцемія','Інф. мононуклеоз'],r:[
+['Висип','Дрібнокрапчастий','Плямисто-папульозний, етапний','<span class="neg">Петехії + НЕКРОЗ</span>','Після ампіциліну!'],
+['Ключ','<span class="key">Ангіна + відмежована гіперемія</span>','<span class="key">Плями Копліка (білі на щоках)</span>','<span class="neg">Зірчасті петехії</span>','<span class="key">Гепатосплено + віроцити</span>'],
+['КРОК','Ч1-10, Ч2-129','Ч1-108, 5x','Ч1-13, Ч2-109','Ч1-75, Ч2-107']]},
+{t:'🩸 Анемії',h:['Ознака','Гострий лейкоз','ХМЛ','ХЛЛ','В12-деф.','Апластична'],r:[
+['Бласти','<span class="neg">80%</span>','4% + зрілі','—','—','—'],
+['Формула','<span class="key">Зяяння</span>','Всі стадії','<span class="key">Лімф.78%, Б-Г</span>','Мегалобласти','Панцитопенія'],
+['КП','—','—','—','<span class="key">>1.0</span>','1.0'],
+['Ключ','Бласти + зяяння','Всі стадії мієлопоезу','Тіні Боткіна-Гумпрехта','Лакований язик','<span class="neg">Панцитопенія БЕЗ бластів, органи НЕ↑</span>']]},
+{t:'🫘 Нефрологія',h:['Ознака','ГГН','Гострий ПН','Цистит','СКХ'],r:[
+['Анамнез','<span class="key">Після ангіни 2 тижні!</span>','Переохолодження','Переохолодження','Після навантаження'],
+['Пастернацький','±','<span class="key">+ справа</span>','<span class="neg">НЕГАТИВНИЙ!</span>','+ обох'],
+['Еритроцити','<span class="neg">40-60!</span>','—','3-5','10-15 свіжі'],
+['Лейкоцити','5-8','<span class="key">Лейкоцитурія!</span>','20-30','7'],
+['Ключ','Ангіна→гематурія+АГ','Лихоманка+бактеріурія','<span class="key">Дизурія+Паст.(–)</span>','Коліка+свіжі ер.']]},
+{t:'🦋 Ендокринологія',h:['Ознака','Аддісон','Феохромоцитома','Гіперальдост.','Кушинг (хв.)'],r:[
+['АТ','<span class="neg">↓ (90/55)</span>','<span class="neg">↑↑ пароксизм.</span>','↑↑ постійно','↑ (165/100)'],
+['Шкіра','<span class="key">Гіперпігментація</span>','<span class="key">БЛІДІСТЬ!</span>','—','Стрії'],
+['Na/K','<span class="key">Na↓K↑</span>','—','<span class="key">Na↑K↓</span>','—'],
+['Ключ','Пігментація+АТ↓+ТБ!','Пароксизми+блідість+поліурія','АГ+м\'язова слабкість+K↓','АКТГ↑=хвороба. АКТГ↓=синдром']]},
+{t:'🦠 Інфекції',h:['Ознака','Лептоспіроз','Висипний тиф','Черевний тиф','Холера','Шигельоз'],r:[
+['t°','↑↑','↑↑','↑↑ тривала','<span class="neg">↓ (35.4°С)!</span>','↑↑'],
+['Ключ','<span class="key">ЛИТКОВІ м\'язи!</span>','<span class="key">Тремор язика! 9x!</span>','<span class="neg">ЗАКРЕП+брадикардія!</span>','<span class="key">Гіпотермія!</span>','Тенезми+сигма'],
+['Кишечник','—','—','<span class="neg">Закреп!</span>','Діарея→блюв.БЕЗ нудоти','Слиз+кров']]},
+{t:'🧠 Психіатрія',h:['Ознака','Сомат. депресія','Манія','Парано. шизофр.','Дисфорія','Делірій'],r:[
+['Настрій','<span class="neg">↓ прихований</span>','<span class="key">↑↑ ейфорія</span>','Монотонний','<span class="neg">↓+ЗЛОБНИЙ</span>','Тривога'],
+['Провідне','"Щемить" БЕЗ органіки','Грандіозність','<span class="key">Автоматизми К-К</span>','Агресія, БЕЗ маячення!','<span class="key">ЗОРОВІ гал. (павуки!)</span>'],
+['Ключ','<span class="neg">Сезонність! 5x!</span>','Невідповідність реальності','15+ р. хвороби','Пригнічений+злобний','Після запою 3-5 дн']]},
+{t:'🦴 Суглоби',h:['Ознака','СЧВ','ССД','РА','Анкілоз. спондиліт','Дерматоміозит'],r:[
+['Шкіра','<span class="key">"Метелик"</span>','<span class="key">Склеродактилія+Рейно</span>','—','—','<span class="key">Еритема "окуляри"</span>'],
+['Суглоби','Симетричний','Кисті/стопи','МФС, ранк. скутість','<span class="key">Крижово-клубове</span>','Проксимальна слабкість'],
+['Ключ','Метелик+серце, 8x','Рейно+телеангіект., 6x','RF+ерозії','<span class="key">Іридоцикліт 6р!</span>','"Руки механіка", 8x']]}
+];
+let cd=0;
+function rds(){document.getElementById('ds').innerHTML=D.map((t,i)=>`<button class="sb ${i?'':'a'}" onclick="cd=${i};document.querySelectorAll('#ds .sb').forEach((b,j)=>b.classList.toggle('a',j===${i}));rd()">${t.t}</button>`).join('');rd()}
+function rd(){const t=D[cd],fl=document.getElementById('fm').checked,c=document.getElementById('dc');
+c.innerHTML=`<div class="dtw"><table class="dt"><thead><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((cell,ci)=>{if(!ci||!fl)return`<td>${cell}</td>`;return`<td class="dcw" style="position:relative"><span>${cell}</span><div class="fo" onclick="this.classList.add('rev')">тапни</div></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+
+const TC={all:'Усі',akush:'Акуш.',gin:'Гін.',hemat:'Гем.',rheum:'Ревм.',pulm:'Пульм.',nephro:'Нефр.',psych:'Псих.',infect:'Інф.',prof:'Проф.',tox:'Токс.',ped:'Пед.',surg:'Хір.',cardio:'Кардіо.',endo:'Ендокр.',neuro:'Невр.'};
+const TT=[
+{t:'🔴 ПОНРП vs Передлежання',c:'akush',l:{n:'ПОНРП ✅',k:true,i:['БІЛЬ + гіпертонус','Дистрес плода','АТ↓, тахікардія']},r:{n:'Передлежання ❌',k:false,i:['БЕЗБОЛІСНА кровотеча','Плід не страждає','Повторні епізоди']},p:'ПОНРП = БІЛЬ. Передлежання = БЕЗ болю. Ч1-42, Ч2-14'},
+{t:'💊 Апоплексія vs Позаматкова',c:'gin',l:{n:'Апоплексія ✅',k:true,i:['12 днів = ОВУЛЯЦІЯ','НЕМАЄ затримки менструації','Заднє склепіння нависає']},r:{n:'Позаматкова ❌',k:false,i:['ЗАТРИМКА менструації!','ХГЛ позитивний','Утворення біля труби']},p:'12 днів = середина циклу → апоплексія. Позаматкова = ЗАТРИМКА. NB: у задачі додатки "зліва", відповідь "правого" — дистрактор КРОКу!'},
+{t:'🩸 ХМЛ vs Гострий лейкоз',c:'hemat',l:{n:'ХМЛ ✅',k:true,i:['Бласти 4-23% + зрілі форми','Базофілія, всі стадії','Повільний перебіг']},r:{n:'Гострий ❌',k:false,i:['Бласти >20%','ЗЯЯННЯ (немає проміжних)','Швидкий перебіг']},p:'ХМЛ = ВСІ стадії. Гострий = бласти + зрілі (зяяння). Ч1-60, Ч2-6'},
+{t:'🦴 СЧВ vs ССД',c:'rheum',l:{n:'СЧВ ✅',k:true,i:['"Метелик"','Ендокардит Лібмана-Сакса','АТ до ДНК']},r:{n:'ССД ❌',k:false,i:['Склеродактилія','Синдром Рейно','Телеангіектазія']},p:'СЧВ = метелик+серце. ССД = шкіра+Рейно.'},
+{t:'🫁 ХОЗЛ vs БА',c:'pulm',l:{n:'ХОЗЛ ✅',k:true,i:['Курець 20+ р.','Проба <12% (необоротна)','Емфізема']},r:{n:'БА ❌',k:false,i:['Атопія','Проба >12% (оборотна)','Еозинофіли мокротиння']},p:'<12% = ХОЗЛ. >12% = БА.'},
+{t:'🫘 ГГН vs Пієлонефрит',c:'nephro',l:{n:'ГГН ✅',k:true,i:['Після ангіни 2 тижні!','ГЕМАТУРІЯ (ер. 40-60)','Набряки + АТ↑↑']},r:{n:'Пієлонефрит ❌',k:false,i:['Переохолодження','ЛЕЙКОЦИТУРІЯ!','Лихоманка, Паст.+']},p:'ГГН = ЕРИТРОЦИТИ. ПН = ЛЕЙКОЦИТИ. Ер. 40+ ЗАВЖДИ = ГГН у КРОКі.'},
+{t:'🫘 Нефритичний vs Нефротичний',c:'nephro',l:{n:'Нефритичний',k:true,i:['Гематурія + протеїнурія','АГ','Після інфекції']},r:{n:'Нефротичний',k:false,i:['Протеїнурія >3.5г/добу','Масивні набряки','Гіперхолестеринемія']},p:'НефРИТ = ГЕМАТУРІЯ+АГ. НефРОТ = БІЛОК+набряки+холестерин.'},
+{t:'🧠 Дисфорія vs Манія',c:'psych',l:{n:'Дисфорія ✅',k:true,i:['ПРИГНІЧЕНИЙ + злобний','Агресія, БЕЗ маячення','Орієнтований']},r:{n:'Манія ❌',k:false,i:['ПІДВИЩЕНИЙ + дратівливий','Грандіозність','Маячення величі']},p:'Дисфорія = ПРИГНІЧЕНИЙ+злобний. Манія = ПІДВИЩЕНИЙ+дратівливий.'},
+{t:'😰 Сомат. депресія vs Стенокардія',c:'psych',l:{n:'Сомат. депресія ✅',k:true,i:['"Щемить, свердлить"','Ранкові год., осінь-весна','Кардіологи нічого не знаходять!']},r:{n:'Стенокардія ❌',k:false,i:['Зв\'язок з навантаженням','Нітрогліцерин допомагає','ЕКГ-зміни ST-T']},p:'Сезонність + "щемить" + відсутність органіки. 5x за 2013-2017!'},
+{t:'⛏️ Пневмоконіози',c:'prof',l:{n:'За виробництвом',k:true,i:['Коксове = АНТРАКОЗ','Доменний = СИДЕРОЗ','Зварювальник = МЕТАЛОКОНІОЗ','Кремній = СИЛІКОЗ']},r:{n:'R-графія',k:true,i:['Сидероз: рентгенконтрастні','Силікоз: "яєчна шкарлупа"','Металоконіоз: 3-4 мм']},p:'Зварювальник = металоконіоз (4x). Довідкова таблиця.'},
+{t:'🍄 Мухомор vs Ботулізм',c:'tox',l:{n:'Мухомор (холінергічний)',k:true,i:['МІОЗ','Салівація, ПРОНОС','→ Атропін']},r:{n:'Ботулізм (бульбарний)',k:true,i:['МІДРІАЗ','Сухість, ЗАКРЕП','→ Сироватка']},p:'ПРОТИЛЕЖНІ синдроми! Міоз vs мідріаз, пронос vs закреп.'},
+{t:'🦠 Черевний тиф vs Сальмонельоз',c:'infect',l:{n:'Черевний тиф',k:true,i:['Лихоманка 2+ тижні','ЗАКРЕП!','Розеоли, брадикардія']},r:{n:'Сальмонельоз',k:true,i:['Гострий початок','ПРОНОС зелений','Качині яйця']},p:'Тиф = ЗАКРЕП+брадикардія. Сальмонельоз = ПРОНОС+зелень.'},
+{t:'👶 Пілороспазм vs Стеноз',c:'ped',l:{n:'Спазм ✅',k:true,i:['Зригування','Маса ± збережена']},r:{n:'Стеноз ❌',k:false,i:['Блювання ФОНТАНОМ!','Пальп. "олива"','Дефіцит маси']},p:'Спазм = зригування. Стеноз = фонтаном+олива. 4x'},
+{t:'❤️ КП vs СН',c:'cardio',l:{n:'Констр. перикардит ✅',k:true,i:['Асцит + набряк вен шиї','НЕМАЄ набряків ніг!','Ритм галопу']},r:{n:'СН ❌',k:false,i:['Набряки ніг ПЕРШИМИ','Потім асцит','Задишка']},p:'КП = асцит БЕЗ набряків ніг (ascites praecox!). 6x!'},
+{t:'🤱 Кіста vs Фіброаденома МЗ',c:'surg',l:{n:'Фіброаденома ✅',k:true,i:['Тверда, рухома','НЕ змінюється з циклом']},r:{n:'Кіста ❌',k:false,i:['Рідина','Збільшується перед менструацією']},p:'Фіброаденома = стабільна. Кіста = циклічна. По 5x!'},
+{t:'🦋 Хвороба vs Синдром Кушинга',c:'endo',l:{n:'Хвороба ✅',k:true,i:['АКТГ ↑','Аденома гіпофізу']},r:{n:'Синдром ❌',k:false,i:['АКТГ ↓','Пухлина наднирника','Клініка ідентична!']},p:'АКТГ↑ = хвороба. АКТГ↓ = синдром. Ч1-77'},
+{t:'🤰 Атонія vs Гіпотонія',c:'akush',l:{n:'Атонія ✅',k:true,i:['НЕ РЕАГУЄ на утеротоніки','→ Хірургія']},r:{n:'Гіпотонія ❌',k:false,i:['РЕАГУЄ на утеротоніки','→ Масаж+окситоцин']},p:'Атонія = НЕ реагує → хірургія. Ч1-116=Ч2-86'},
+{t:'🧠 Інфаркт мозку vs ТІА',c:'neuro',l:{n:'Інфаркт ✅',k:true,i:['Поступове наростання','Стійкий дефіцит']},r:{n:'ТІА ❌',k:false,i:['Повний регрес <24 год']},p:'ТІА = регрес <24 год. Інфаркт = стійкий. Ч1-130=Ч2-87'}
+];
+let ctc='all';
+function rt(){const c=document.getElementById('tc');const u=new Set(TT.map(t=>t.c));c.innerHTML=Object.entries(TC).filter(([k])=>k==='all'||u.has(k)).map(([k,v])=>`<button class="sb ${k==='all'?'a':''}" onclick="ctc='${k}';document.querySelectorAll('#tc .sb').forEach(b=>b.classList.remove('a'));this.classList.add('a');ft2(document.querySelector('.sb2').value)">${v}</button>`).join('');rtl()}
+function rtl(){document.getElementById('tl').innerHTML=TT.map(t=>`<div class="tc2" data-c="${t.c}" data-s="${t.t.toLowerCase()} ${t.p.toLowerCase()}"><div class="th" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span>${t.t}</span><span class="aw">▼</span></div><div class="tby"><div class="tcn"><div class="tvs"><div class="tsd ${t.l.k?'ok':'no'}"><h4>${t.l.n}</h4><ul>${t.l.i.map(i=>`<li>${i}</li>`).join('')}</ul></div><div class="tsd ${t.r.k?'ok':t.r.k===false?'no':'inf'}"><h4>${t.r.n}</h4><ul>${t.r.i.map(i=>`<li>${i}</li>`).join('')}</ul></div></div><div class="ttp">💡 ${t.p}</div></div></div></div>`).join('')}
+function ft2(q){q=q.toLowerCase();document.querySelectorAll('.tc2').forEach(c=>{const mc=ctc==='all'||c.dataset.c===ctc;const mq=!q||c.dataset.s.includes(q);c.style.display=mc&&mq?'':'none'})}
+
+const QQ=[
+{v:'Чоловік 42р., психотравма → безсоння, пригнічений настрій, ↓апетиту, ангедонія, думки про небажання жити.',o:['Антидепресанти','Анксіолітики','Антипсихотики','Снодійні','Психостимулятори'],a:0,e:'Депресивний епізод: ангедонія + суїцидальні думки → антидепресанти (СІЗЗС). НЕ снодійні (симптом!). Ч1-35.'},
+{v:'Пацієнт 39р., пригнічений, похмурий. З найменшого приводу агресивний, лається, б\'ється. Орієнтований, маячення НЕМАЄ.',o:['Дисфорія','Гнівлива манія','Слабкодухість','Паратимія','Патологічний афект'],a:0,e:'Дисфорія = ПРИГНІЧЕНИЙ+злобний+БЕЗ маячення. Манія = ПІДВИЩЕНИЙ. Ч1-52.'},
+{v:'Пацієнтка 36р.: артрит, дисфагія, потовщення шкіри кистей/стоп, виразки на пальцях, синдром Рейно, телеангіектазія.',o:['Системна склеродермія','СЧВ','Дерматоміозит','РА','Хвороба Рейно'],a:0,e:'ССД: склеродактилія+Рейно+телеангіектазія+дисфагія. СЧВ = "метелик". Хв. Рейно = ізольований. 6x.'},
+{v:'Новонароджений: ціаноз, задишка, Сільверман 6 балів. R-графія: нодозно-ретикулярний малюнок, ↓пневматизація.',o:['РДС','Бронхолегенева дисплазія','Пневмоторакс','Вроджена пневмонія','Асфіксія'],a:0,e:'РДС: дефіцит сурфактанту → сітчасто-зернистий малюнок. Сільверман ≥6 = тяжкий. Ч1-31, Ч2-1.'},
+{v:'30р., гостро: водянисті випорожнення → блювання БЕЗ нудоти. t 35.4°С. Акроціаноз, АТ 60/30. Анурія.',o:['Холера','Харч. токсикоінфекція','Шигельоз','Ротавірус','Сальмонельоз'],a:0,e:'Холера: спочатку діарея→потім блювання БЕЗ нудоти. t↓! Голос сиплий. Ч1-56, Ч2-24.'},
+{v:'60р.: задишка, важкість у правому підребер\'ї, ↑живіт. Набряк шийних вен, АСЦИТ. Набряків ніг НЕМАЄ. Ритм галопу.',o:['Констриктивний перикардит','Цироз','СН','Нефротичний синдром','Портальна гіпертензія'],a:0,e:'КП: ascites praecox = асцит+набряк вен БЕЗ набряків ніг. При СН ноги ПЕРШИМИ. 6x.'},
+{v:'35р., біль у серці "щемить, свердлить", ранкові години, осінньо-весняний період. Кардіологи патологію не знаходять. ЕКГ N.',o:['Соматизована депресія','Стенокардія','НЦД','Міокардит','Клімактерична КМП'],a:0,e:'Сомат. депресія: кардіалгія+СЕЗОННІСТЬ+відсутність органіки. НЕ стенокардія (немає зв\'язку з навантаженням). 5x!'},
+{v:'25р., після ангіни 2 тижні: набряки обличчя, АТ 220/140, сеча червона. Білок 2.1г/л, ер. 40-60 п/з, еритроцитарні циліндри.',o:['Гострий гломерулонефрит','Хронічний пієлонефрит','Гострий пієлонефрит','Амілоїдоз','СКХ'],a:0,e:'Після ангіни 2 тиж → гематурія (ер.40-60!)+набряки+АТ↑↑+ер. циліндри = ГГН. Ер.40+ ЗАВЖДИ = ГГН. Ч1-51.'},
+{v:'Електрозварювальник 15р. стажу. Сухі хрипи. R-графія: дифузні вузлики 3-4 мм.',o:['Металоконіоз','Силікоз','Антракоз','Сидероз','Азбестоз'],a:0,e:'Електрозварювальник = металоконіоз. НЕ силікоз (кремній). НЕ сидероз (чистий залізний пил). 4x.'},
+{v:'Через 16 год після в\'яленої риби: слабкість, сухість у роті, затримка стільця. Потім: диплопія, мідріаз, дисфагія.',o:['Ботулізм','Харч. токсикоінфекція','Бліда поганка','Мухомори','Сальмонельоз'],a:0,e:'Ботулізм: бульбарний с-м (диплопія+мідріаз+дисфагія)+ЗАКРЕП. Мухомор = ПРОТИЛЕЖНЕ (міоз+пронос). 5x.'}
+];
+let qi=0,qri=0,qwi=0,qa=false,qerrs=[];
+let _so=[],_ca=-1;
+function _shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function rq(){qi=0;qri=0;qwi=0;qerrs=[];_shuffle(QQ);sq()}
+function sq(){if(qi>=QQ.length){_showResult();return}qa=false;document.getElementById('qn').textContent=qi+1;document.getElementById('qr').textContent=qri;document.getElementById('qw').textContent=qwi;const q=QQ[qi];const idx=q.o.map((_,i)=>i);_shuffle(idx);_so=idx.map(i=>q.o[i]);_ca=idx.indexOf(q.a);document.getElementById('qc').innerHTML=`<div style="text-align:center;font-size:12px;color:var(--text2);margin-bottom:8px">${qi+1}/${QQ.length}</div><div class="qv">${q.v}</div><div class="qo">${_so.map((o,i)=>`<button class="qb" onclick="ca2(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div><div id="qe"><button class="qn" style="background:var(--bg4);color:var(--text2);font-weight:500" onclick="qi++;sq()">Пропустити →</button></div>`}
+function ca2(i){if(qa)return;qa=true;const q=QQ[qi];document.querySelectorAll('.qb').forEach((b,j)=>{if(j===_ca)b.classList.add('ok');else if(j===i&&i!==_ca)b.classList.add('no');if(j!==_ca&&j!==i)b.classList.add('fd')});if(i===_ca)qri++;else{qwi++;qerrs.push({v:q.v,correct:q.o[q.a],e:q.e})}document.getElementById('qr').textContent=qri;document.getElementById('qw').textContent=qwi;document.getElementById('qe').innerHTML=`<div class="qe">${q.e}</div><button class="qn" onclick="qi++;sq()">Далі →</button>`}
+function _showResult(){const pct=QQ.length?Math.round(qri/QQ.length*100):0;document.getElementById('qn').textContent='✓';document.getElementById('qr').textContent=qri;document.getElementById('qw').textContent=qwi;let h=`<div class="card" style="text-align:center;padding:24px"><div style="font-size:28px;font-family:'Playfair Display',serif;font-weight:700;color:${pct>=70?'var(--accent)':'var(--danger)'}">${qri}/${QQ.length}</div><div style="font-size:14px;color:var(--text2);margin:6px 0">${pct}% правильних</div><button class="qn" onclick="rq()" style="margin-top:12px">Почати знову</button></div>`;if(qerrs.length){h+=`<div style="margin-top:14px"><div style="font-weight:700;font-size:14px;color:var(--danger);margin-bottom:8px">❌ Помилки (${qerrs.length}):</div>`;qerrs.forEach((er,i)=>{h+=`<div class="card" style="margin-bottom:8px"><div style="font-size:12px;color:var(--text2);margin-bottom:4px">#${i+1}</div><div style="font-size:13px;margin-bottom:6px">${er.v}</div><div style="font-size:13px;color:var(--accent);font-weight:600">✅ ${er.correct}</div><div style="font-size:12px;color:var(--text2);margin-top:4px">${er.e}</div></div>`});h+=`</div>`}document.getElementById('qc').innerHTML=h}
+
+const PP=[
+{g:'🔑 "Після ангіни через 2 тижні"',i:['Набряки+гематурія+АТ↑ → <strong>ГГН</strong>','Артрит+кардит+АСЛО↑ → <strong>ГРЛ</strong>','β-гемолітичний стрептокок гр. А. 10+ появ']},
+{g:'🔑 "Після переохолодження"',i:['Дизурія+лейкоцитурія+Паст.(–) → <strong>Цистит</strong>','Лихоманка+Паст.(+)+бактеріурія → <strong>Пієлонефрит</strong>','Кашель+затемнення → <strong>Пневмонія</strong>','Гіперемія з чіткими межами → <strong>Бешиха</strong>']},
+{g:'🔑 "Працює на виробництві X років"',i:['Коксове → <strong>Антракоз</strong>','Доменний → <strong>Сидероз</strong>','Шахта (кремній) → <strong>Силікоз</strong>','Зварювальник → <strong>Металоконіоз</strong> (4x!)','Мех. прилади → <strong>Вібраційна хв.</strong> (6x!)']},
+{g:'🔑 "Качині яйця / омлет"',i:['→ <strong>S. enteritidis</strong> (НЕ S. typhi!)','Зелені випорожнення + біль навколо пупка. 7x']},
+{g:'🔑 "Кондиціонер + колеги хворіють"',i:['→ <strong>Легіонельоз</strong>. Ч1-62, Ч2-63']},
+{g:'🔑 "Збільшені л/в шиї + нічна пітливість"',i:['Молодий+середостіння → <strong>Лімфогранулематоз</strong>','Літній+лімф.74%+Б-Г → <strong>ХЛЛ</strong>','Після ангіни+гепатосплено+віроцити → <strong>Інф. мононуклеоз</strong>']},
+{g:'🔑 "Безболісний ↑жовчний міхур + жовтяниця"',i:['= Симптом Курвуаз\'є → <strong>Рак головки ПЗ</strong>. 5x']},
+{g:'🔑 "Гавкаючий кашель у дитини"',i:['З лихоманкою → <strong>Стенозуючий ларинготрахеїт</strong> (парагрип)','Після стоматолога, БЕЗ t° → <strong>Стороннє тіло</strong>']},
+{g:'🔑 "Кровотеча в постменопаузі"',i:['Мозкоподібний зішкріб → <strong>Рак тіла матки</strong>. Ч2-9']},
+{g:'🔑 "Масивна кровотеча в пологах → аменорея"',i:['→ <strong>Синдром Шихана</strong> (некроз гіпофізу). 3x + Ч1-2=Ч2-148']},
+{g:'🔑 "PQ 0.1с + дельта-хвиля"',i:['→ <strong>WPW</strong>. Ч1-21']},
+{g:'🔑 "Р не пов\'язані з QRS, ЧСС 35"',i:['→ <strong>АВ-блокада III ст.</strong> Ч1-148=Ч2-34']},
+{g:'🔑 "Варфарін — який контроль?"',i:['→ <strong>МНВ (INR)</strong>. Ч1-106=Ч2-51']},
+{g:'🔑 "D-димер підвищений"',i:['→ <strong>Гострий венозний тромбоз</strong>. Ч2-141']}
+];
+function rp(){document.getElementById('pc').innerHTML=PP.map(p=>`<div class="pc"><div class="pt">${p.g}</div><div class="pi">${p.i.map(i=>`<div style="padding:2px 0">${i}</div>`).join('')}</div></div>`).join('')}
+
+const SS=[
+{n:'Відкрита артеріальна протока',y:8,c:12,b:'br'},{n:'Сепсис',y:10,c:11,b:'br'},{n:'Передменструальний синдром',y:10,c:10,b:'bp'},{n:'Субарахноїдальний крововилив',y:9,c:10,b:'br'},{n:'Висипний тиф',y:9,c:9,b:'bw'},{n:'Дерматоміозит',y:8,c:8,b:'bb'},{n:'Стернальна пункція',y:8,c:8,b:'bb'},{n:'Хронічний панкреатит',y:7,c:7,b:'bg'},{n:'ТЕЛА',y:7,c:7,b:'br'},{n:'Сальмонельоз',y:6,c:7,b:'bw'},
+{n:'Системна склеродермія',y:6,c:6,b:'bb'},{n:'Псоріаз',y:6,c:6,b:'bp'},{n:'Синкопальний стан',y:6,c:6,b:'bb'},{n:'Короста',y:6,c:6,b:'bw'},{n:'Вібраційна хвороба',y:6,c:6,b:'bw'},{n:'Констриктивний перикардит',y:5,c:6,b:'br'},{n:'Ципрофлоксацин',y:5,c:7,b:'bg'},{n:'Рак головки ПЗ',y:5,c:5,b:'br'},{n:'Ботулізм',y:5,c:5,b:'bw'},{n:'Соматизована депресія',y:5,c:5,b:'bp'},
+{n:'Фіброаденома МЗ',y:5,c:5,b:'bg'},{n:'Виразкова хв. 12-палої',y:5,c:5,b:'bg'},{n:'Кір',y:5,c:5,b:'bw'},{n:'ХЛЛ',y:5,c:5,b:'bb'},{n:'Везикулопустульоз',y:5,c:5,b:'bg'},{n:'Рак легень',y:5,c:5,b:'br'},{n:'Рак стравоходу',y:5,c:5,b:'br'},{n:'Спонтанний пневмоторакс',y:5,c:5,b:'br'},{n:'Алкогольний делірій',y:4,c:4,b:'bp'},{n:'Маніакальний напад',y:4,c:4,b:'bp'}
+];
+function rss(){document.getElementById('sc').innerHTML=SS.map((t,i)=>`<div class="card" style="display:flex;align-items:center;gap:10px;padding:10px 14px"><div style="font-size:18px;font-weight:700;color:var(--text2);font-family:'IBM Plex Mono',monospace;min-width:26px">${i+1}</div><div style="flex:1"><div style="font-weight:600;font-size:13px">${t.n}</div><div style="font-size:11px;color:var(--text2)">${t.y} років • ${t.c}x</div></div><span class="badge ${t.b}">${t.y}р</span></div>`).join('')}
+
+ra();rds();rt();rq();rp();rss();
+</script>
+</body>
+</html>

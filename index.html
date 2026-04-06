@@ -609,44 +609,83 @@ const QUIZ = [
 ];
 
 let quizIndex = 0, quizRight = 0, quizWrong = 0, quizAnswered = false;
+let quizErrors = [];
+let shuffledOpts = [], correctIdx = -1;
+
+function fisherYates(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 function initQuiz() {
-  quizIndex = 0; quizRight = 0; quizWrong = 0;
-  for (let i = QUIZ.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [QUIZ[i], QUIZ[j]] = [QUIZ[j], QUIZ[i]];
-  }
+  quizIndex = 0; quizRight = 0; quizWrong = 0; quizErrors = [];
+  fisherYates(QUIZ);
   showQuestion();
 }
 
 function showQuestion() {
+  if (quizIndex >= QUIZ.length) { showResult(); return; }
   quizAnswered = false;
   document.getElementById('quiz-num').textContent = quizIndex + 1;
   document.getElementById('quiz-right').textContent = quizRight;
   document.getElementById('quiz-wrong').textContent = quizWrong;
-  const q = QUIZ[quizIndex % QUIZ.length];
+  const q = QUIZ[quizIndex];
+  // Shuffle option indices, track where correct answer landed
+  const indices = q.o.map((_, i) => i);
+  fisherYates(indices);
+  shuffledOpts = indices.map(i => q.o[i]);
+  correctIdx = indices.indexOf(q.a);
   document.getElementById('quiz-content').innerHTML =
+    `<div style="text-align:center;font-size:12px;color:var(--text2);margin-bottom:8px">${quizIndex + 1}/${QUIZ.length}</div>` +
     `<div class="quiz-vignette">${q.v}</div>` +
-    `<div class="quiz-options">${q.o.map((o, i) =>
+    `<div class="quiz-options">${shuffledOpts.map((o, i) =>
       `<button class="quiz-btn" onclick="checkAnswer(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`
-    ).join('')}</div><div id="quiz-explanation"></div>`;
+    ).join('')}</div>` +
+    `<div id="quiz-explanation"><button class="quiz-next" style="background:var(--bg4);color:var(--text2);font-weight:500" onclick="quizIndex++;showQuestion()">Пропустити →</button></div>`;
 }
 
 function checkAnswer(i) {
   if (quizAnswered) return;
   quizAnswered = true;
-  const q = QUIZ[quizIndex % QUIZ.length];
+  const q = QUIZ[quizIndex];
   document.querySelectorAll('.quiz-btn').forEach((b, j) => {
-    if (j === q.a) b.classList.add('correct');
-    else if (j === i && i !== q.a) b.classList.add('wrong');
-    if (j !== q.a && j !== i) b.classList.add('faded');
+    if (j === correctIdx) b.classList.add('correct');
+    else if (j === i && i !== correctIdx) b.classList.add('wrong');
+    if (j !== correctIdx && j !== i) b.classList.add('faded');
   });
-  if (i === q.a) quizRight++; else quizWrong++;
+  if (i === correctIdx) { quizRight++; }
+  else { quizWrong++; quizErrors.push({ v: q.v, correct: q.o[q.a], e: q.e }); }
   document.getElementById('quiz-right').textContent = quizRight;
   document.getElementById('quiz-wrong').textContent = quizWrong;
   document.getElementById('quiz-explanation').innerHTML =
     `<div class="quiz-explanation">${q.e}</div>` +
     `<button class="quiz-next" onclick="quizIndex++;showQuestion()">Далі →</button>`;
+}
+
+function showResult() {
+  const pct = QUIZ.length ? Math.round(quizRight / QUIZ.length * 100) : 0;
+  document.getElementById('quiz-num').textContent = '✓';
+  document.getElementById('quiz-right').textContent = quizRight;
+  document.getElementById('quiz-wrong').textContent = quizWrong;
+  let h = `<div class="card" style="text-align:center;padding:24px">` +
+    `<div style="font-size:28px;font-family:'Playfair Display',serif;font-weight:700;color:${pct >= 70 ? 'var(--accent)' : 'var(--danger)'}">${quizRight}/${QUIZ.length}</div>` +
+    `<div style="font-size:14px;color:var(--text2);margin:6px 0">${pct}% правильних</div>` +
+    `<button class="quiz-next" onclick="initQuiz()" style="margin-top:12px">Почати знову</button></div>`;
+  if (quizErrors.length) {
+    h += `<div style="margin-top:14px"><div style="font-weight:700;font-size:14px;color:var(--danger);margin-bottom:8px">❌ Помилки (${quizErrors.length}):</div>`;
+    quizErrors.forEach((er, i) => {
+      h += `<div class="card" style="margin-bottom:8px">` +
+        `<div style="font-size:12px;color:var(--text2);margin-bottom:4px">#${i + 1}</div>` +
+        `<div style="font-size:13px;margin-bottom:6px">${er.v}</div>` +
+        `<div style="font-size:13px;color:var(--accent);font-weight:600">✅ ${er.correct}</div>` +
+        `<div style="font-size:12px;color:var(--text2);margin-top:4px">${er.e}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  document.getElementById('quiz-content').innerHTML = h;
 }
 
 /* ═══════════════════════════════════════════
