@@ -25,8 +25,8 @@ Standalone HTML-інструмент для підготовки до КРОК-2
 **⚠️ Пастки (18 пар)**
 Пари нозологій, які найчастіше плутають на КРОК: ПОНРП vs передлежання, апоплексія vs позаматкова, ХМЛ vs гострий лейкоз, дисфорія vs гнівлива манія, ХОЗЛ vs БА, ГГН vs пієлонефрит, констриктивний перикардит vs СН, ботулізм vs мухомор, черевний тиф vs сальмонельоз та інші. Фільтрація за спеціальністю (16 категорій) та текстовий пошук. Для кожної пари — мнемонічна підказка з посиланням на номер питання.
 
-**🎯 Quiz (10 вінь'єток)**
-Клінічні віньєтки з реальних КРОК, 5 варіантів відповіді, після вибору — розгорнуте пояснення чому А правильно і чому решта — ні. Рандомізація порядку. Лічильник правильних/неправильних відповідей.
+**🎯 Quiz (90 вінь'єток)**
+Клінічні віньєтки за 12 спеціальностями: невідкладна допомога (10), кардіологія (8), пульмонологія (7), гастроентерологія (6), нефрологія (7), інфекційні хвороби (7), акушерство та гінекологія (10), педіатрія (5), хірургія/травматологія (10), неврологія (5), психіатрія (5), профпатологія/гігієна (10). 5 варіантів відповіді з правдоподібними дистракторами. Fisher-Yates shuffle варіантів при кожному показі. Прогрес-бар, кнопка «Пропустити», підсумковий екран з розбором помилок.
 
 **🔑 Паттерни питань (14 шаблонів)**
 Типові формулювання КРОК з автоматичною діагностичною гілкою: «після ангіни через 2 тижні», «працює на виробництві X років», «качині яйця», «кондиціонер + колеги хворіють», «PQ 0.1 с + дельта-хвиля», «варфарін — який контроль?» тощо.
@@ -54,7 +54,7 @@ Standalone HTML-інструмент для підготовки до КРОК-2
 
 ### Технічні характеристики
 
-- Формат: standalone HTML (один файл, ~46 КБ)
+- Формат: PWA (index.html + manifest.json + sw.js, ~75 КБ)
 - Залежності: Google Fonts (Playfair Display, IBM Plex Sans, IBM Plex Mono)
 - Фреймворки: немає (vanilla JS)
 - Працює: будь-який сучасний браузер, оптимізовано під мобільні
@@ -86,8 +86,8 @@ Horizontal comparison tables with color-coded key features: pediatric rash + fev
 **⚠️ Trap Patterns (18 pairs)**
 The most commonly confused diagnostic pairs on KROK: placental abruption vs. previa, ovarian apoplexy vs. ectopic pregnancy, CML vs. acute leukemia, dysphoria vs. irritable mania, COPD vs. asthma, acute glomerulonephritis vs. pyelonephritis, constrictive pericarditis vs. heart failure, botulism vs. muscarinic poisoning, typhoid vs. salmonellosis, and others. Filterable by 16 specialty categories. Each pair includes a mnemonic tip with exam question references.
 
-**🎯 Quiz Mode (10 vignettes)**
-Clinical vignettes from real KROK exams, 5 answer choices, detailed explanation after selection covering why A is correct and why B–E are not. Randomized order, score tracking.
+**🎯 Quiz Mode (90 vignettes)**
+Clinical vignettes across 12 specialties: emergency medicine (10), cardiology (8), pulmonology (7), gastroenterology (6), nephrology (7), infectious diseases (7), obstetrics & gynecology (10), pediatrics (5), surgery/traumatology (10), neurology (5), psychiatry (5), occupational medicine/hygiene (10). 5 answer choices with plausible distractors from differential diagnosis tables. Fisher-Yates shuffle on every question display. Progress bar, skip button, final results screen with error review.
 
 **🔑 Question Stem Patterns (14 templates)**
 Recurring question formulations with automatic diagnostic branching: "2 weeks after tonsillitis," "works at X factory for Y years," "duck eggs / omelet," "air conditioning + colleagues sick," "PR 0.1s + delta wave," "warfarin — which monitoring test?" etc.
@@ -143,7 +143,7 @@ Missing years: 2020, 2022.
 
 ### Technical Specifications
 
-- Format: standalone HTML (single file, ~46 KB)
+- Format: PWA (index.html + manifest.json + sw.js, ~75 KB)
 - Dependencies: Google Fonts (Playfair Display, IBM Plex Sans, IBM Plex Mono)
 - Framework: none (vanilla JavaScript)
 - Compatibility: any modern browser, mobile-optimized
